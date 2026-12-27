@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAMBO CASINO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif}
+header{padding:22px;text-align:center;border-bottom:1px solid #aa853e}
+.logo{font-size:30px;font-weight:bold;color:#e5bd64}
+nav{text-align:center;padding:18px}
+nav a{color:#e5bd64;margin:10px;text-decoration:none}
+.hero{text-align:center;padding:45px 15px}
+h1{color:#e5bd64;font-size:38px}
+p{color:#ccc}
+.coins{color:#f3cf72;font-size:23px;margin:20px}
+button{background:#d6ad53;color:#111;border:0;border-radius:8px;padding:14px 25px;font-weight:bold;font-size:16px}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:18px}
+.game{background:#1b1915;border:1px solid #9c783b;border-radius:14px;padding:25px 8px;text-align:center}
+.game span{font-size:42px}
+.game h3{color:#e5bd64}
+footer{text-align:center;padding:25px;color:#999;font-size:12px}
+</style>
+</head>
+<body>
+<header><div class="logo">♛ JAMBO CASINO</div></header>
+<nav>
+<a href="#games">GAMES</a>
+<a href="#about">ABOUT</a>
+</nav>
+<section class="hero">
+<h1>WELCOME TO JAMBO</h1>
+<p>Enter the world of virtual entertainment.</p>
+<div class="coins">🪙 <span id="coins">10000</span> MC</div>
+<button onclick="spin()">🎰 PLAY SLOTS</button>
+<p id="result">Your million moment starts here!</p>
+</section>
+<section class="games" id="games">
+<div class="game"><span>🎰</span><h3>SLOTS</h3><p>Virtual slot game</p></div>
+<div class="game"><span>🎡</span><h3>ROULETTE</h3><p>Coming soon</p></div>
+<div class="game"><span>🃏</span><h3>BLACKJACK</h3><p>Coming soon</p></div>
+<div class="game"><span>🏆</span><h3>RANKING</h3><p>Coming soon</p></div>
+</section>
+<footer id="about">
+JAMBO CASINO © 2026<br>
+Free virtual coins. No real-money gambling.
+</footer>
+<script>
+let coins=10000;
+function spin(){
+if(coins<100){document.getElementById("result").textContent="Not enough coins!";return;}
+coins-=100;
+let n=Math.random();
+let win=n<0.08?1000:n<0.3?200:0;
+coins+=win;
+document.getElementById("coins").textContent=coins;
+document.getElementById("result").textContent=win?"YOU WON "+win+" VIRTUAL COINS!":"Try again! Good luck!";
+}
+</script>
+</body>
+</html>
