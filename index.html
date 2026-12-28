@@ -1,96 +1,177 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
 <title>JAMBO CASINO</title>
 <style>
 *{box-sizing:border-box}
-body{
-margin:0;min-height:100vh;
-font-family:Arial,sans-serif;
-background:radial-gradient(circle at top,#30220c,#080808 65%);
-color:white;display:flex;align-items:center;
-justify-content:center;padding:20px
-}
-.container{
-width:100%;max-width:420px;padding:30px 24px;
-background:#111;border:1px solid #b58b39;
-border-radius:18px;box-shadow:0 0 35px #c3973530;
-text-align:center
-}
-.logo{font-size:38px;font-weight:900;color:#e5bc64;letter-spacing:5px}
-.sub{color:#c6a45e;letter-spacing:3px;font-size:11px}
-h2{color:#f0d18a;margin-top:30px}
-input{
-width:100%;padding:15px;margin:9px 0;
-background:#080808;border:1px solid #70582e;
-border-radius:8px;color:white;font-size:15px
-}
-button{
-width:100%;padding:16px;margin-top:15px;
-background:linear-gradient(90deg,#a87925,#f4d58b);
-border:0;border-radius:8px;color:#100d08;
-font-weight:bold;font-size:16px;cursor:pointer
-}
-a{color:#e5bc64;cursor:pointer}
-.small{font-size:11px;color:#888;margin-top:25px}
+body{margin:0;background:#090909;color:#fff;font-family:Arial,sans-serif}
+header{background:#111;border-bottom:1px solid #b78b35;padding:16px;text-align:center}
+.logo{font-size:30px;font-weight:900;color:#e5b84b;letter-spacing:3px}
+.logo span{display:block;font-size:12px;letter-spacing:6px;color:#fff}
+nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:12px}
+button{background:#c99a38;color:#111;border:0;border-radius:8px;padding:12px 17px;font-weight:bold;cursor:pointer}
+button:hover{background:#f0c65c}
+nav button{background:#222;color:#e5b84b;border:1px solid #8e6828}
+main{max-width:950px;margin:auto;padding:16px}
+.hero{text-align:center;padding:35px 15px;background:linear-gradient(135deg,#211807,#080808);border:1px solid #8d692b;border-radius:15px}
+.hero h1{font-size:34px;color:#e5b84b}
+.hero p{color:#ccc}
+.panel{background:#151515;border:1px solid #5d4825;border-radius:12px;padding:18px;margin:16px 0}
+h2{color:#e5b84b}
+.balance{font-size:26px;color:#e5b84b;font-weight:bold}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.game{background:#181818;border:1px solid #715523;border-radius:12px;padding:18px;text-align:center}
+.game .symbol{font-size:55px}
+input{display:block;width:100%;padding:13px;margin:10px 0;background:#222;color:white;border:1px solid #80632e;border-radius:7px}
+#message{color:#e5b84b;min-height:24px}
 .hidden{display:none}
+footer{text-align:center;color:#777;padding:25px;font-size:12px}
 </style>
 </head>
 <body>
-<div class="container">
-<div class="logo">♛ JAMBO</div>
-<div class="sub">PREMIUM CASINO</div>
+<header>
+ <div class="logo">🦁 JAMBO CASINO<span>ROYAL PLAY</span></div>
+</header>
 
-<div id="register">
-<h2>CREATE ACCOUNT</h2>
-<form id="registerForm">
-<input id="username" placeholder="Username" required>
-<input id="phone" type="tel" placeholder="Phone number" required>
-<input id="password" type="password" placeholder="Password" required minlength="8">
-<input id="confirm" type="password" placeholder="Confirm password" required>
-<button type="submit">CREATE ACCOUNT</button>
-</form>
-<p>Already registered? <a onclick="showLogin()">LOGIN</a></p>
-</div>
+<nav>
+ <button onclick="show('home')">Главная</button>
+ <button onclick="show('games')">Игры</button>
+ <button onclick="show('profile')">Профиль</button>
+</nav>
 
-<div id="login" class="hidden">
-<h2>WELCOME BACK</h2>
-<form id="loginForm">
-<input id="loginPhone" type="tel" placeholder="Phone number" required>
-<input id="loginPassword" type="password" placeholder="Password" required>
-<button type="submit">LOGIN</button>
-</form>
-<p><a onclick="showRegister()">CREATE ACCOUNT</a></p>
-</div>
+<main>
+<section id="home">
+ <div class="hero">
+  <h1>Добро пожаловать в JAMBO</h1>
+  <p>Твоя игровая территория начинается здесь.</p>
+  <button onclick="show('games')">ИГРАТЬ</button>
+ </div>
+ <div class="panel">
+  <h2>🎁 Приветственный бонус</h2>
+  <p>Получай виртуальные монеты и играй в демо-режиме.</p>
+  <button onclick="bonus()">Получить бонус</button>
+ </div>
+</section>
 
-<div id="message"></div>
-<div class="small">DEMO VERSION · NO REAL MONEY · 18+</div>
-</div>
+<section id="games" class="hidden">
+ <h2>🎰 Игры казино</h2>
+ <div class="games">
+  <div class="game">
+   <div class="symbol">🎰</div>
+   <h3>Слоты</h3>
+   <p>Испытай удачу!</p>
+   <button onclick="slots()">КРУТИТЬ — 10</button>
+  </div>
+  <div class="game">
+   <div class="symbol">🎡</div>
+   <h3>Рулетка</h3>
+   <p>Выбери красное или чёрное.</p>
+   <button onclick="roulette()">ИГРАТЬ — 10</button>
+  </div>
+  <div class="game">
+   <div class="symbol">💎</div>
+   <h3>Мины</h3>
+   <p>Демо-игра скоро появится.</p>
+   <button onclick="alert('Скоро!')">ОТКРЫТЬ</button>
+  </div>
+ </div>
+ <div class="panel">
+  <h2>Результат игры</h2>
+  <div id="result">Выбери игру выше.</div>
+ </div>
+</section>
+
+<section id="profile" class="hidden">
+ <div class="panel">
+  <h2>👤 Личный кабинет</h2>
+  <p>Игрок: <strong id="player">Гость</strong></p>
+  <p>Виртуальный баланс:</p>
+  <div class="balance"><span id="balance">1000</span> 🪙</div>
+  <input id="username" placeholder="Твоё имя">
+  <button onclick="register()">СОХРАНИТЬ ПРОФИЛЬ</button>
+  <p id="message"></p>
+  <button onclick="resetGame()">Сбросить демо-баланс</button>
+ </div>
+</section>
+</main>
+
+<footer>
+ JAMBO CASINO © 2026<br>
+ DEMO VERSION • Только виртуальные монеты
+</footer>
 
 <script>
-function showLogin(){
-document.getElementById('register').classList.add('hidden');
-document.getElementById('login').classList.remove('hidden');
+let balance = Number(localStorage.getItem("jamboBalance") || 1000);
+let player = localStorage.getItem("jamboPlayer") || "Гость";
+let gotBonus = localStorage.getItem("jamboBonus") === "yes";
+
+function update(){
+ document.getElementById("balance").textContent=balance;
+ document.getElementById("player").textContent=player;
+ localStorage.setItem("jamboBalance",balance);
 }
-function showRegister(){
-document.getElementById('login').classList.add('hidden');
-document.getElementById('register').classList.remove('hidden');
+function show(page){
+ ["home","games","profile"].forEach(id=>{
+  document.getElementById(id).classList.add("hidden");
+ });
+ document.getElementById(page).classList.remove("hidden");
+ update();
 }
-document.getElementById('registerForm').onsubmit=function(e){
-e.preventDefault();
-if(password.value!==confirm.value){
-message.textContent="Passwords do not match!";
-return;
+function register(){
+ let name=document.getElementById("username").value.trim();
+ if(!name){document.getElementById("message").textContent="Введите имя!";return;}
+ player=name;
+ localStorage.setItem("jamboPlayer",player);
+ document.getElementById("message").textContent="Профиль сохранён!";
+ update();
 }
-message.textContent="Demo registration only. No account has been created.";
-};
-document.getElementById('loginForm').onsubmit=function(e){
-e.preventDefault();
-message.textContent="Demo login only. No account has been created.";
-};
+function bonus(){
+ if(gotBonus){alert("Бонус уже получен!");return;}
+ balance+=500;
+ gotBonus=true;
+ localStorage.setItem("jamboBonus","yes");
+ update();
+ alert("Ты получил 500 виртуальных монет!");
+}
+function slots(){
+ if(balance<10){alert("Недостаточно монет!");return;}
+ balance-=10;
+ let symbols=["🍒","🍋","💎","7️⃣","⭐"];
+ let a=symbols[Math.floor(Math.random()*symbols.length)];
+ let b=symbols[Math.floor(Math.random()*symbols.length)];
+ let c=symbols[Math.floor(Math.random()*symbols.length)];
+ let win=0;
+ if(a===b&&b===c)win=200;
+ else if(a===b||b===c||a===c)win=30;
+ balance+=win;
+ document.getElementById("result").innerHTML=
+  `<h2>${a} ${b} ${c}</h2><p>${win?"Выигрыш: "+win+" монет!":"В этот раз без выигрыша."}</p>`;
+ update();
+}
+function roulette(){
+ if(balance<10){alert("Недостаточно монет!");return;}
+ balance-=10;
+ let colors=["Красное","Чёрное"];
+ let result=colors[Math.floor(Math.random()*2)];
+ let win=result==="Красное"?20:0;
+ balance+=win;
+ document.getElementById("result").innerHTML=
+  `<h2>${result==="Красное"?"🔴":"⚫"} ${result}</h2><p>${win?"Выигрыш: "+win+" монет!":"Попробуй ещё раз."}</p>`;
+ update();
+}
+function resetGame(){
+ if(confirm("Сбросить баланс до 1000 монет?")){
+  balance=1000;
+  gotBonus=false;
+  localStorage.removeItem("jamboBonus");
+  update();
+ }
+}
+update();
 </script>
 </body>
 </html>
